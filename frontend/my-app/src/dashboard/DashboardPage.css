@@ -1,0 +1,117 @@
+.dashboard-page {
+  min-height: 100vh;
+  padding: 32px 20px 48px;
+  background: #f4efe8;
+  color: #171310;
+}
+
+.dashboard-header {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid rgba(23, 19, 16, 0.8);
+  padding-bottom: 18px;
+}
+
+.dashboard-kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(23, 19, 16, 0.7);
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: -0.06em;
+}
+
+.upload-button {
+  border: 2px solid #171310;
+  background: #171310;
+  color: #f7f0e8;
+  font-weight: 700;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.summary-bar {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.summary-bar > div {
+  background: rgba(255, 255, 255, 0.38);
+  border: 2px solid rgba(23, 19, 16, 0.8);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-bar span {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(23, 19, 16, 0.7);
+}
+
+.summary-bar strong {
+  font-size: 1.2rem;
+}
+
+.empty-state {
+  max-width: 1200px;
+  margin: 0 auto;
+  border: 2px dashed rgba(23, 19, 16, 0.7);
+  background: rgba(255, 255, 255, 0.3);
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(23, 19, 16, 0.75);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.gallery-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.gallery-item {
+  border: 2px solid rgba(23, 19, 16, 0.8);
+  background: #f8f3ed;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .summary-bar {
+    grid-template-columns: 1fr;
+  }
+}

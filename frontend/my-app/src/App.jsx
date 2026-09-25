@@ -1,61 +1,32 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { useState } from 'react'
-import backgroundImage from './assets/background2.png'
-import './App.css'
+import LoginPage from './dashboard/LoginPage'
+import DashboardPage from './dashboard/DashboardPage'
 
 function App() {
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  })
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
 
-  const handleChange = (event) => {
-    const { name, value } = event.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    console.log('Login attempt:', formData)
+  const handleLogin = () => {
+    setIsLoggedIn(true)
   }
 
   return (
-    <main
-      className="login-page"
-      style={{ backgroundImage: `url(${backgroundImage})` }}
-    >
-      <section className="login-panel">
-        <p className="eyebrow">Knuts cloud</p>
-        <h1>Her kan du lagre bildene dine i Knuts cloud ;)</h1>
-
-        <form onSubmit={handleSubmit} className="login-form">
-          <label>
-            Brukernavn
-            <input
-              type="text"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="brukernavn"
-            />
-          </label>
-
-          <label>
-            Passord
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="passord"
-            />
-          </label>
-
-          <button type="submit" className="primary-button">
-            Logg inn
-          </button>
-        </form>
-      </section>
-    </main>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          isLoggedIn ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <LoginPage onLogin={handleLogin} />
+          )
+        }
+      />
+      <Route
+        path="/dashboard"
+        element={isLoggedIn ? <DashboardPage /> : <Navigate to="/" replace />}
+      />
+    </Routes>
   )
 }
 
