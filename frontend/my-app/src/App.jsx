@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { useState } from 'react'
 import LoginPage from './dashboard/LoginPage'
 import DashboardPage from './dashboard/DashboardPage'
+import RegistrationPage from './registrering/RegistrationPage'
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -26,6 +27,7 @@ function App() {
         path="/dashboard"
         element={isLoggedIn ? <DashboardPage /> : <Navigate to="/" replace />}
       />
+      <Route path="/registrering" element={<RegistrationPage />} />
     </Routes>
   )
 }

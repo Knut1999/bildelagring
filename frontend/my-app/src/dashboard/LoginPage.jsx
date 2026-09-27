@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './LoginPage.css'
 
 function LoginPage({ onLogin }) {
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     group_name: '',
     password: '',
@@ -20,7 +22,16 @@ function LoginPage({ onLogin }) {
   return (
     <main className="login-page">
       <section className="login-panel">
-        <p className="eyebrow">Gruppealbum</p>
+        <div className="login-heading-row">
+          <p className="eyebrow">Gruppealbum</p>
+          <button
+            type="button"
+            className="create-group-button"
+            onClick={() => navigate('/registrering')}
+          >
+            Lag ny gruppe
+          </button>
+        </div>
         <h1>Et sted å samle og dele bilder med gruppa.</h1>
 
         <form onSubmit={handleSubmit} className="login-form">
