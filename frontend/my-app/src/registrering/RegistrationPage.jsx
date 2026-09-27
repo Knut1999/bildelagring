@@ -1,28 +1,62 @@
+import { useState } from "react";
 import '../dashboard/DashboardPage.css'
 import './RegistrationPage.css'
 
 function RegistrationPage() {
+    const [group_name, setGroupName] = useState('');
+    const [password, setPassword] = useState('');
+    
+    function handleGroupNameChange(e){
+        setGroupName(e.target.value);
+    };
+
+    function handlePasswordChange(e){
+        setPassword(e.target.value);
+    };
+
+    async function handleSubmit(e){
+        e.preventDefault();
+        alert("User added")
+        const userData = {
+            group_name: group_name,
+            password: password,
+        }
+
+        try{
+        const add = await fetch("http://localhost:8000/auth/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(userData),
+        });
+        console.log(add)
+        }catch(err){
+            console.error(err)
+        }
+    };
+
   return (
     <main className="dashboard-page registration-page">
-      <header className="dashboard-header">
+        <header className="dashboard-header">
         <div>
-          <p className="dashboard-kicker">Gruppealbum</p>
-          <h1>Opprett ny gruppe</h1>
+            <p className="dashboard-kicker">Gruppealbum</p>
+            <h1>Opprett ny gruppe</h1>
         </div>
-      </header>
+        </header>
 
-      <form className="registration-form">
+      <form className="registration-form" onSubmit={handleSubmit}>
         <label>
           Gruppenavn
-          <input type="text" name="group_name" placeholder="Gruppenavn" required />
+          <input type="text" name="group_name" placeholder="Gruppenavn"  required onChange={handleGroupNameChange}/>
         </label>
 
         <label>
           Gruppepassord
-          <input type="password" name="password" placeholder="Gruppepassord" required />
+          <input type="password" name="password" placeholder="Gruppepassord" required onChange={handlePasswordChange}/>
         </label>
 
-        <button className="upload-button" type="button">
+        <button className="upload-button" type="submit">
           Opprett gruppe
         </button>
       </form>

@@ -32,7 +32,7 @@ function LoginPage({ onLogin }) {
             Lag ny gruppe
           </button>
         </div>
-        <h1>Et sted å samle og dele bilder med gruppa.</h1>
+        <h1>Et sted å samle og dele bilder</h1>
 
         <form onSubmit={handleSubmit} className="login-form">
           <label>
