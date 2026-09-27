@@ -3,7 +3,7 @@ import './LoginPage.css'
 
 function LoginPage({ onLogin }) {
   const [formData, setFormData] = useState({
-    email: '',
+    group_name: '',
     password: '',
   })
 
@@ -20,29 +20,29 @@ function LoginPage({ onLogin }) {
   return (
     <main className="login-page">
       <section className="login-panel">
-        <p className="eyebrow">Knuts cloud</p>
-        <h1>Her kan du lagre bildene dine i Knuts cloud ;)</h1>
+        <p className="eyebrow">Gruppealbum</p>
+        <h1>Et sted å samle og dele bilder med gruppa.</h1>
 
         <form onSubmit={handleSubmit} className="login-form">
           <label>
-            Brukernavn
+            Gruppe
             <input
               type="text"
-              name="email"
-              value={formData.email}
+              name="group_name"
+              value={formData.group_name}
               onChange={handleChange}
-              placeholder="brukernavn"
+              placeholder="gruppe"
             />
           </label>
 
           <label>
-            Passord
+            Gruppepassord
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
-              placeholder="passord"
+              placeholder="gruppepassord"
             />
           </label>
 
