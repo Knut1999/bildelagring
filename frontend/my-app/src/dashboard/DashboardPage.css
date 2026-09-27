@@ -9,7 +9,7 @@
   max-width: 1200px;
   margin: 0 auto 24px;
   display: flex;
-  align-items: end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
   border-bottom: 2px solid rgba(23, 19, 16, 0.8);
@@ -29,6 +29,44 @@
   margin: 0;
   font-size: clamp(2rem, 3vw, 3rem);
   letter-spacing: -0.06em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.logout-button {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 2px solid rgba(23, 19, 16, 0.72);
+  background: rgba(255, 255, 255, 0.42);
+  color: #171310;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(23, 19, 16, 0.18);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.logout-button:hover {
+  transform: translate(-1px, -1px);
+  border-color: #b34d32;
+  background: #b34d32;
+  color: #fff9f2;
+  box-shadow: 4px 4px 0 #171310;
+}
+
+.logout-button:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.logout-button:focus-visible {
+  outline: 3px solid #b34d32;
+  outline-offset: 4px;
 }
 
 .upload-button {
@@ -111,7 +149,34 @@
     flex-direction: column;
   }
 
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions .upload-button {
+    flex: 1;
+  }
+
+  .header-actions .logout-button {
+    flex: 0 0 auto;
+  }
+
   .summary-bar {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .dashboard-page {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .logout-button {
+    padding: 0 12px;
   }
 }

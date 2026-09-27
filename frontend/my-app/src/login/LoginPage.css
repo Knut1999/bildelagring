@@ -109,6 +109,13 @@
   transform: translate(-1px, -1px);
 }
 
+.login-error {
+  margin: 0;
+  color: #b42318;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
 @media (max-width: 600px) {
   .login-heading-row {
     align-items: flex-start;

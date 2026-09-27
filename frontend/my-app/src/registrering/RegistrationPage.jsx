@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import '../dashboard/DashboardPage.css'
 import './RegistrationPage.css'
 
 function RegistrationPage() {
     const [group_name, setGroupName] = useState('');
     const [password, setPassword] = useState('');
+
+    //send to dashboard if registratin accepted
+    const navigate = useNavigate();
     
     function handleGroupNameChange(e){
         setGroupName(e.target.value);
@@ -31,6 +35,13 @@ function RegistrationPage() {
         body: JSON.stringify(userData),
         });
         console.log(add)
+
+        if (add.ok) {
+            navigate("/");
+        } else {
+            console.error("Registration failed");
+        }
+
         }catch(err){
             console.error(err)
         }

@@ -1,5 +1,3 @@
-from urllib import response
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -7,6 +5,7 @@ from database import SessionLocal
 from models import User
 from schemas import UserLogin
 from auth.security import verify_password, create_access_token
+from fastapi import APIRouter, Depends, HTTPException, Response
 
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -21,7 +20,7 @@ def get_db():
 
 
 @router.post("/login")
-def login(user: UserLogin, db: Session = Depends(get_db)):
+def login(user: UserLogin, response: Response, db: Session = Depends(get_db)):
 
     db_user = db.query(User).filter(
         User.group_name == user.group_name

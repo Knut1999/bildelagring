@@ -1,7 +1,24 @@
 import { useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './DashboardPage.css'
 
-function DashboardPage() {
+function DashboardPage({ onLogout }) {
+  const navigate = useNavigate()
+
+  async function handleLogout() {
+    const response = await fetch("http://localhost:8000/auth/logout", {
+      method: "POST",
+      credentials: "include",
+    })
+
+    console.log("logout response:", response.status)
+
+    if (response.ok) {
+      onLogout()
+      navigate("/")
+    }
+  }
+
   const inputRef = useRef(null)
   const [images, setImages] = useState([])
 
@@ -26,9 +43,20 @@ function DashboardPage() {
           <h1>Mine bilder</h1>
         </div>
 
-        <button className="upload-button" onClick={() => inputRef.current?.click()}>
-          Last opp bilder
-        </button>
+        <div className="header-actions">
+          <button
+            className="upload-button"
+            onClick={() => inputRef.current?.click()}
+          >
+            Last opp bilder
+          </button>
+
+          <button className="logout-button" onClick={handleLogout}>
+            Logg ut
+          </button>
+        </div>
+        
+
         <input
           ref={inputRef}
           type="file"
