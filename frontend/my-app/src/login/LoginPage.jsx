@@ -42,8 +42,9 @@ function LoginPage({ onLogin }) {
             onLogin?.();
             navigate("/dashboard/Dashboard");
         } else {
-            setError('Feil gruppenavn eller passord');
-            console.error("Feil gruppenavn eller passord");
+            const errorData = await add.json();
+            setError(errorData.detail || errorData.error);
+            console.error(errorData);
         }
 
         }catch(err){

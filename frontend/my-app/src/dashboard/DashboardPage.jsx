@@ -22,17 +22,23 @@ function DashboardPage({ onLogout }) {
   const inputRef = useRef(null)
   const [images, setImages] = useState([])
 
-  const handleUpload = (event) => {
-    const files = Array.from(event.target.files || [])
-    const nextImages = files
-      .filter((file) => file.type.startsWith('image/'))
-      .map((file) => URL.createObjectURL(file))
+  const handleUpload = async (event) => {
+      const files = Array.from(event.target.files || [])
 
-    if (nextImages.length > 0) {
-      setImages((prev) => [...nextImages, ...prev])
-    }
+      for (const file of files) {
+          if (!file.type.startsWith("image/")) continue
 
-    event.target.value = ''
+          const formData = new FormData()
+          formData.append("file", file)
+
+          await fetch("http://localhost:8000/pics/upload", {
+              method: "POST",
+              body: formData,
+              credentials: "include"
+          })
+      }
+
+      event.target.value = ""
   }
 
   return (

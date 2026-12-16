@@ -6,6 +6,7 @@ import './RegistrationPage.css'
 function RegistrationPage() {
     const [group_name, setGroupName] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState("");
 
     //send to dashboard if registratin accepted
     const navigate = useNavigate();
@@ -20,7 +21,7 @@ function RegistrationPage() {
 
     async function handleSubmit(e){
         e.preventDefault();
-        alert("User added")
+        // alert("User added")
         const userData = {
             group_name: group_name,
             password: password,
@@ -39,7 +40,8 @@ function RegistrationPage() {
         if (add.ok) {
             navigate("/");
         } else {
-            console.error("Registration failed");
+            const errorData = await add.json();
+            setError(errorData.detail);
         }
 
         }catch(err){
@@ -70,6 +72,7 @@ function RegistrationPage() {
         <button className="upload-button" type="submit">
           Opprett gruppe
         </button>
+        {error && <p className="error-message">{error}</p>}
       </form>
     </main>
   )

@@ -5,13 +5,17 @@ import DashboardPage from './dashboard/DashboardPage'
 import RegistrationPage from './registrering/RegistrationPage'
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    () => sessionStorage.getItem('isLoggedIn') === 'true',
+  )
 
   const handleLogin = () => {
+    sessionStorage.setItem('isLoggedIn', 'true')
     setIsLoggedIn(true)
   }
 
   const handleLogout = () => {
+    sessionStorage.removeItem('isLoggedIn')
     setIsLoggedIn(false)
   }
 

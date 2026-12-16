@@ -1,26 +1,21 @@
-from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from database import SessionLocal
+from database import get_db
 from models import User
 from schemas import UserLogin
 from auth.security import verify_password, create_access_token
 from fastapi import APIRouter, Depends, HTTPException, Response
 
+from fastapi import Request
+
+from auth.limiter import limiter
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
+#legg til login limiter
 @router.post("/login")
-def login(user: UserLogin, response: Response, db: Session = Depends(get_db)):
+@limiter.limit("5/minute")
+def login(request: Request,user: UserLogin,response: Response,db: Session = Depends(get_db)):
 
     db_user = db.query(User).filter(
         User.group_name == user.group_name
