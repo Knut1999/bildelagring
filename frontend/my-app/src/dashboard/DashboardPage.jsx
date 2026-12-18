@@ -24,6 +24,7 @@ function DashboardPage({ onLogout }) {
   const [images, setImages] = useState([])
   const [error, setError] = useState("")
   const [selectedImage, setSelectedImage] = useState(null)
+  const [uploadProgress, setUploadProgress] = useState(null)
 
   async function handleLogout() {
     const response = await fetch(`${API_URL}/auth/logout`, {
@@ -49,30 +50,52 @@ function DashboardPage({ onLogout }) {
 
   const handleUpload = async (event) => {
     const files = Array.from(event.target.files || [])
+    if (files.length === 0) {
+      return
+    }
+
     const failedFiles = []
+    let uploadedCount = 0
+    setUploadProgress({ completed: 0, total: files.length })
 
-    for (const file of files) {
+    for (const [index, file] of files.entries()) {
       if (!file.type.startsWith("image/")) {
-        failedFiles.push(file.name)
-        continue
-      }
+        failedFiles.push(`${file.name}: filen gjenkjennes ikke som et bilde`)
+      } else {
+        try {
+          const formData = new FormData()
+          formData.append("file", file)
 
-      try {
-        const formData = new FormData()
-        formData.append("file", file)
+          const response = await fetch(`${API_URL}/pics/upload`, {
+            method: "POST",
+            body: formData,
+            credentials: "include",
+          })
 
-        const response = await fetch(`${API_URL}/pics/upload`, {
-          method: "POST",
-          body: formData,
-          credentials: "include",
-        })
-
-        if (!response.ok) {
-          failedFiles.push(file.name)
+          if (!response.ok) {
+            let reason = `HTTP ${response.status}`
+            try {
+              const body = await response.json()
+              if (body.detail === "Unsupported image type") {
+                reason = "formatet støttes ikke (bruk JPG, PNG, GIF eller WebP)"
+              } else if (body.detail === "Image exceeds the 20 MB limit") {
+                reason = "bildet er større enn 20 MB"
+              } else if (typeof body.detail === "string") {
+                reason = body.detail
+              }
+            } catch {
+              reason = `serverfeil (HTTP ${response.status})`
+            }
+            failedFiles.push(`${file.name}: ${reason}`)
+          } else {
+            uploadedCount += 1
+          }
+        } catch {
+          failedFiles.push(`${file.name}: nettverksfeil`)
         }
-      } catch {
-        failedFiles.push(file.name)
       }
+
+      setUploadProgress({ completed: index + 1, total: files.length })
     }
 
     try {
@@ -80,12 +103,13 @@ function DashboardPage({ onLogout }) {
       setImages(savedImages)
       setError(
         failedFiles.length
-          ? `Kunne ikke laste opp: ${failedFiles.join(", ")}`
+          ? `Lastet opp ${uploadedCount} av ${files.length}. ${failedFiles.join("; ")}`
           : ""
       )
     } catch {
       setError("Opplastingen er ferdig, men kunne ikke oppdatere bildelisten.")
     } finally {
+      setUploadProgress(null)
       event.target.value = ""
     }
   }
@@ -127,6 +151,7 @@ function DashboardPage({ onLogout }) {
           <button
             className="upload-button"
             onClick={() => inputRef.current?.click()}
+            disabled={uploadProgress !== null}
           >
             Last opp bilder
           </button>
@@ -143,9 +168,29 @@ function DashboardPage({ onLogout }) {
           accept="image/*"
           multiple
           hidden
+          disabled={uploadProgress !== null}
           onChange={handleUpload}
         />
       </header>
+
+      {uploadProgress && (
+        <div className="upload-progress-overlay" role="status" aria-live="polite">
+          <section className="upload-progress-card">
+            <div className="upload-spinner" aria-hidden="true" />
+            <h2>Opplasting pågår</h2>
+            <p>
+              {uploadProgress.completed < uploadProgress.total
+                ? `Behandler bilde ${uploadProgress.completed + 1} av ${uploadProgress.total}...`
+                : "Oppdaterer bildegalleriet..."}
+            </p>
+            <progress
+              value={uploadProgress.completed}
+              max={uploadProgress.total}
+              aria-label="Opplastingsfremdrift"
+            />
+          </section>
+        </div>
+      )}
 
       {error && <p role="alert">{error}</p>}
 

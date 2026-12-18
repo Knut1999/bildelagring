@@ -79,6 +79,66 @@
   cursor: pointer;
 }
 
+.upload-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.upload-progress-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.upload-progress-card {
+  width: min(100%, 380px);
+  padding: 28px;
+  border: 2px solid #171310;
+  background: #f8f3ed;
+  text-align: center;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.28);
+}
+
+.upload-progress-card h2 {
+  margin: 14px 0 8px;
+}
+
+.upload-progress-card p {
+  margin: 0 0 16px;
+}
+
+.upload-progress-card progress {
+  width: 100%;
+  accent-color: #b34d32;
+}
+
+.upload-spinner {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto;
+  border: 4px solid rgba(23, 19, 16, 0.18);
+  border-top-color: #b34d32;
+  border-radius: 50%;
+  animation: upload-spinner 800ms linear infinite;
+}
+
+@keyframes upload-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-spinner {
+    animation: none;
+  }
+}
+
 .summary-bar {
   max-width: 1200px;
   margin: 0 auto 24px;
