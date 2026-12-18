@@ -21,9 +21,8 @@ cors_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        origin.strip()
-        for origin in cors_origins.split(",")
-        if origin.strip()
+        "http://localhost:5173",
+        "https://ditt-prosjekt.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
