@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/auth/(.*)",
+      "destination": "https://knutpi.tail1e79f5.ts.net/auth/$1"
+    },
+    {
+      "source": "/pics/(.*)",
+      "destination": "https://knutpi.tail1e79f5.ts.net/pics/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
