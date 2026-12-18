@@ -1,5 +1,6 @@
 .dashboard-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 32px 20px 48px;
   background: #f4efe8;
   color: #171310;
@@ -130,27 +131,143 @@
 }
 
 .gallery-item {
+  position: relative;
   border: 2px solid rgba(23, 19, 16, 0.8);
   background: #f8f3ed;
   min-height: 240px;
   overflow: hidden;
 }
 
-.gallery-item img {
+.image-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+}
+
+.image-delete-button,
+.image-preview-close {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 2px solid #171310;
+  background: #fff9f2;
+  color: #171310;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.image-delete-button:hover {
+  background: #b34d32;
+  color: #fff9f2;
+}
+
+.image-preview-button {
   display: block;
   width: 100%;
-  height: 100%;
+  min-height: 240px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.image-preview-button:focus-visible,
+.image-delete-button:focus-visible,
+.image-download-button:focus-visible,
+.image-preview-close:focus-visible {
+  outline: 3px solid #b34d32;
+  outline-offset: -3px;
+}
+
+.image-download-button:hover {
+  background: #171310;
+  color: #f7f0e8;
+}
+
+.image-download-button {
+  min-width: 38px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid #171310;
+  background: #fff9f2;
+  color: #171310;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.image-preview-button img {
+  display: block;
+  width: 100%;
+  height: 240px;
   object-fit: cover;
 }
 
+.image-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.image-preview {
+  position: relative;
+  width: fit-content;
+  max-width: min(900px, 90vw);
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 52px 20px 20px;
+  background: #f8f3ed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.image-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(90vh - 140px);
+  max-height: calc(90dvh - 140px);
+  object-fit: contain;
+}
+
+.image-preview-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
 @media (max-width: 760px) {
+  .dashboard-page {
+    padding: 24px 16px 32px;
+  }
+
   .dashboard-header {
     align-items: flex-start;
     flex-direction: column;
+    gap: 12px;
+    padding-bottom: 16px;
   }
 
   .header-actions {
     width: 100%;
+    gap: 8px;
   }
 
   .header-actions .upload-button {
@@ -162,21 +279,91 @@
   }
 
   .summary-bar {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .summary-bar > div {
+    min-width: 0;
+    padding: 12px 10px;
+    gap: 4px;
+  }
+
+  .summary-bar span {
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+  }
+
+  .summary-bar strong {
+    font-size: 1rem;
+  }
+
+  .image-preview-overlay {
+    padding: 12px;
+  }
+
+  .image-preview {
+    width: 100%;
+    padding: 56px 12px 12px;
+  }
+
+  .image-preview img {
+    max-height: calc(90vh - 150px);
+    max-height: calc(90dvh - 150px);
+  }
+
+  .image-download-button {
+    min-height: 48px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gallery-item {
+    min-height: 0;
+  }
+
+  .image-preview-button {
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+
+  .image-preview-button img {
+    height: 100%;
   }
 }
 
 @media (max-width: 400px) {
   .dashboard-page {
-    padding-right: 16px;
-    padding-left: 16px;
+    padding-right: 12px;
+    padding-left: 12px;
   }
 
-  .header-actions {
-    gap: 8px;
+  .summary-bar > div {
+    padding: 10px 7px;
+  }
+
+  .summary-bar span {
+    font-size: 0.6rem;
+    letter-spacing: 0.02em;
   }
 
   .logout-button {
     padding: 0 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .image-preview-button {
+    aspect-ratio: 4 / 3;
   }
 }

@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from backend.auth.auth import hash_password
+# from auth.auth import hash_password
+from auth.security import hash_password
 from database import get_db
 from models import User
 from schemas import UserCreate, UserResponse

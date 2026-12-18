@@ -1,12 +1,29 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './DashboardPage.css'
 
+const API_URL = "http://localhost:8000"
+
+async function loadImages() {
+  const response = await fetch(`${API_URL}/pics/`, {
+    credentials: "include",
+  })
+
+  if (!response.ok) {
+    throw new Error("Kunne ikke hente bildene.")
+  }
+
+  return response.json()
+}
+
 function DashboardPage({ onLogout }) {
   const navigate = useNavigate()
+  const [images, setImages] = useState([])
+  const [error, setError] = useState("")
+  const [selectedImage, setSelectedImage] = useState(null)
 
   async function handleLogout() {
-    const response = await fetch("http://localhost:8000/auth/logout", {
+    const response = await fetch(`${API_URL}/auth/logout`, {
       method: "POST",
       credentials: "include",
     })
@@ -20,25 +37,69 @@ function DashboardPage({ onLogout }) {
   }
 
   const inputRef = useRef(null)
-  const [images, setImages] = useState([])
+
+  useEffect(() => {
+    loadImages()
+      .then(setImages)
+      .catch(() => setError("Kunne ikke hente bildene."))
+  }, [])
 
   const handleUpload = async (event) => {
-      const files = Array.from(event.target.files || [])
+    const files = Array.from(event.target.files || [])
 
+    try {
       for (const file of files) {
-          if (!file.type.startsWith("image/")) continue
+        if (!file.type.startsWith("image/")) {
+          continue
+        }
 
-          const formData = new FormData()
-          formData.append("file", file)
+        const formData = new FormData()
+        formData.append("file", file)
 
-          await fetch("http://localhost:8000/pics/upload", {
-              method: "POST",
-              body: formData,
-              credentials: "include"
-          })
+        const response = await fetch(`${API_URL}/pics/upload`, {
+          method: "POST",
+          body: formData,
+          credentials: "include",
+        })
+
+        if (!response.ok) {
+          throw new Error(`Kunne ikke laste opp ${file.name}.`)
+        }
       }
 
+      const savedImages = await loadImages()
+      setImages(savedImages)
+      setError("")
+    } catch (uploadError) {
+      setError(uploadError.message || "Kunne ikke laste opp bildene.")
+    } finally {
       event.target.value = ""
+    }
+  }
+
+  async function handleDelete(image) {
+    const confirmed = window.confirm("Vil du slette dette bildet?")
+    if (!confirmed) {
+      return
+    }
+
+    try {
+      const response = await fetch(`${API_URL}/pics/${image.id}`, {
+        method: "DELETE",
+        credentials: "include",
+      })
+
+      if (!response.ok) {
+        throw new Error("Kunne ikke slette bildet.")
+      }
+
+      setImages((currentImages) =>
+        currentImages.filter((savedImage) => savedImage.id !== image.id)
+      )
+      setError("")
+    } catch (deleteError) {
+      setError(deleteError.message || "Kunne ikke slette bildet.")
+    }
   }
 
   return (
@@ -73,6 +134,8 @@ function DashboardPage({ onLogout }) {
         />
       </header>
 
+      {error && <p role="alert">{error}</p>}
+
       <section className="summary-bar">
         <div>
           <span>Totalt</span>
@@ -95,11 +158,67 @@ function DashboardPage({ onLogout }) {
       ) : (
         <section className="gallery-grid">
           {images.map((image, index) => (
-            <article className="gallery-item" key={`${image}-${index}`}>
-              <img src={image} alt={`Bilde ${index + 1}`} />
+            <article className="gallery-item" key={image.id}>
+              <div className="image-actions">
+                <button
+                  className="image-delete-button"
+                  type="button"
+                  onClick={() => handleDelete(image)}
+                  aria-label={`Slett bilde ${index + 1}`}
+                  title="Slett bilde"
+                >
+                  ×
+                </button>
+              </div>
+              <button
+                className="image-preview-button"
+                type="button"
+                onClick={() => setSelectedImage(image)}
+                aria-label={`Vis bilde ${index + 1}`}
+              >
+                <img
+                  src={`${API_URL}/pics/${image.id}/file`}
+                  alt={`Bilde ${index + 1}`}
+                />
+              </button>
             </article>
           ))}
         </section>
+      )}
+
+      {selectedImage && (
+        <div
+          className="image-preview-overlay"
+          onClick={() => setSelectedImage(null)}
+        >
+          <section
+            className="image-preview"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Forhåndsvisning av bilde"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              className="image-preview-close"
+              type="button"
+              onClick={() => setSelectedImage(null)}
+              aria-label="Lukk forhåndsvisning"
+              title="Lukk"
+            >
+              ×
+            </button>
+            <img
+              src={`${API_URL}/pics/${selectedImage.id}/file`}
+              alt="Valgt bilde"
+            />
+            <a
+              className="image-download-button"
+              href={`${API_URL}/pics/${selectedImage.id}/file?download=true`}
+            >
+              Last ned
+            </a>
+          </section>
+        </div>
       )}
     </main>
   )

@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////data/database.db
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - database:/data
+      - "${UPLOADS_DIR:-./uploads}:/app/uploads"
+
+volumes:
+  database:

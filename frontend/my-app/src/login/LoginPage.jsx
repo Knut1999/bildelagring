@@ -6,6 +6,7 @@ function LoginPage({ onLogin }) {
   const [group_name, setGroupName] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [showAbout, setShowAbout] = useState(false);
 
   //send to dashboard if registratin accepted
   const navigate = useNavigate();
@@ -59,13 +60,22 @@ function LoginPage({ onLogin }) {
       <section className="login-panel">
         <div className="login-heading-row">
           <p className="eyebrow">Gruppealbum</p>
-          <button
-            type="button"
-            className="create-group-button"
-            onClick={() => navigate('/registrering')}
-          >
-            Lag ny gruppe
-          </button>
+          <div className="login-heading-actions">
+            <button
+              type="button"
+              className="about-button"
+              onClick={() => setShowAbout(true)}
+            >
+              Om
+            </button>
+            <button
+              type="button"
+              className="create-group-button"
+              onClick={() => navigate('/registrering')}
+            >
+              Lag ny gruppe
+            </button>
+          </div>
         </div>
         <h1>Et sted å samle og dele bilder</h1>
 
@@ -99,6 +109,37 @@ function LoginPage({ onLogin }) {
           </button>
         </form>
       </section>
+
+      {showAbout && (
+        <div className="about-overlay" onClick={() => setShowAbout(false)}>
+          <section
+            className="about-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="about-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="about-close-button"
+              onClick={() => setShowAbout(false)}
+              aria-label="Lukk informasjon"
+            >
+              ×
+            </button>
+            <h2 id="about-title">Om appen</h2>
+            <p>
+              Her kan du lage grupper og samle bilder på ett sted. Det er plass til omtrent 300 000–600 000 bilder, 
+              så ikke vær redd for å laste opp mange bilder. Du kan også slette bilder du ikke ønsker å ha i galleriet lenger.
+            </p>
+            <p>
+              Bildene lagres på Knuts Raspberry Pi. Ikke last opp bilder du
+              ønsker å holde private eller anonyme.
+            </p>
+            <p>Kos deg med appen! {'<3'}</p>
+          </section>
+        </div>
+      )}
     </main>
   )
 }
