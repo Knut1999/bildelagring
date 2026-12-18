@@ -3,6 +3,10 @@ import { useNavigate } from 'react-router-dom'
 import API_URL from '../api'
 import './DashboardPage.css'
 
+const isIOS =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+
 async function loadImages() {
   const response = await fetch(`${API_URL}/pics/`, {
     credentials: "include",
@@ -222,10 +226,19 @@ function DashboardPage({ onLogout }) {
             />
             <a
               className="image-download-button"
-              href={`${API_URL}/pics/${selectedImage.id}/file?download=true`}
+              href={
+                isIOS
+                  ? `${API_URL}/pics/${selectedImage.id}/file`
+                  : `${API_URL}/pics/${selectedImage.id}/file?download=true`
+              }
+              target={isIOS ? "_blank" : undefined}
+              rel={isIOS ? "noreferrer" : undefined}
             >
-              Last ned
+              {isIOS ? "Åpne for å lagre i Bilder" : "Last ned"}
             </a>
+            {isIOS && (
+              <p>Trykk Del i Safari og velg «Lagre bilde».</p>
+            )}
           </section>
         </div>
       )}
