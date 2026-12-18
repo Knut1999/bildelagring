@@ -16,6 +16,10 @@ UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
 MAX_UPLOAD_SIZE = 20 * 1024 * 1024
 ALLOWED_EXTENSIONS = {".gif", ".jpeg", ".jpg", ".png", ".webp"}
+IMAGE_CACHE_HEADERS = {
+    "Cache-Control": "private, max-age=3600",
+    "Vary": "Cookie",
+}
 
 @router.get("/")
 def get_pictures(
@@ -56,10 +60,15 @@ def get_picture_file(
         return FileResponse(
             file_path,
             filename=filename,
-            content_disposition_type="attachment"
+            content_disposition_type="attachment",
+            headers=IMAGE_CACHE_HEADERS,
         )
 
-    return FileResponse(file_path, content_disposition_type="inline")
+    return FileResponse(
+        file_path,
+        content_disposition_type="inline",
+        headers=IMAGE_CACHE_HEADERS,
+    )
 
 
 @router.delete("/{picture_id}")
