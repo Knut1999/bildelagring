@@ -4,14 +4,11 @@
 
 Installer Docker med Compose på Raspberry Pi, kopier prosjektet dit, og sørg for at `backend/.env` inneholder en privat `SECRET_KEY`. Start backend fra `backend/`:
 
-Velg også en mappe for opplastede bilder ved å sette `UPLOADS_DIR` i `backend/.env`. Bruk for eksempel:
+Sett `UPLOADS_DIR` til mappen for bilder og `CORS_ORIGINS` til frontend-adressene som skal ha tilgang til API-et. Flere adresser skilles med komma:
 
 ```dotenv
-# Windows (lokal Docker-testing)
-UPLOADS_DIR=C:/Users/knuto/Desktop/BildeLagring
-
-# Raspberry Pi (bruk Pi-ens faktiske brukernavn)
-# UPLOADS_DIR=/home/pi/BildeLagring
+UPLOADS_DIR=/media/knut/LaCie/PictureApp
+CORS_ORIGINS=http://localhost:5173,https://your-app.vercel.app
 ```
 
 Opprett mappen på Pi-en før oppstart, og sørg for at Docker har skrivetilgang til den.
@@ -20,4 +17,6 @@ Opprett mappen på Pi-en før oppstart, og sørg for at Docker har skrivetilgang
 docker compose up -d --build
 ```
 
-API-et blir tilgjengelig på port `8000`. Sett `API_PORT` i `backend/.env` for å bruke en annen vertsport. SQLite-databasen lagres i et Docker-volum, mens bildefilene lagres i `UPLOADS_DIR` på vertsmaskinen. Bildene blir liggende der når containeren bygges på nytt.
+API-et blir tilgjengelig på port `8000`. SQLite-databasen lagres i et Docker-volum, mens bildefilene lagres i `UPLOADS_DIR` på vertsmaskinen. Bildene blir liggende der når containeren bygges på nytt.
+
+For Vercel setter du `VITE_API_URL` til `https://knutpi.tail1e79f5.ts.net` i prosjektets Environment Variables og bygger/deployer på nytt. En Tailscale-adresse er privat for Tailnet-medlemmer; for offentlige brukere må API-et gjøres tilgjengelig offentlig, for eksempel med Tailscale Funnel.
