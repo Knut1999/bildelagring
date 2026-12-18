@@ -23,6 +23,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "https://bildelagring.vercel.app",
+        "https://knips.knutonsoyen.no",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -40,8 +41,6 @@ app.include_router(pics_router)
 @app.get("/")
 def root():
     return {"message": "Bildelagring API is running"}
-
-
 
 #add limiter for login
 app.state.limiter = limiter
