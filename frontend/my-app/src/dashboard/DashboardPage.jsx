@@ -235,8 +235,10 @@ function DashboardPage({ onLogout }) {
                 aria-label={`Vis bilde ${index + 1}`}
               >
                 <img
-                  src={`${API_URL}/pics/${image.id}/file`}
+                  src={`${API_URL}/pics/${image.id}/thumbnail`}
                   alt={`Bilde ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
                 />
               </button>
             </article>
