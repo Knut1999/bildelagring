@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import API_URL from '../api'
 import './DashboardPage.css'
-
-const API_URL = "http://localhost:8000"
 
 async function loadImages() {
   const response = await fetch(`${API_URL}/pics/`, {

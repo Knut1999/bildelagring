@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_URL from '../api'
 import '../dashboard/DashboardPage.css'
 import './RegistrationPage.css'
 
@@ -28,7 +29,7 @@ function RegistrationPage() {
         }
 
         try{
-        const add = await fetch("http://localhost:8000/auth/register", {
+        const add = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

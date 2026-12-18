@@ -39,7 +39,13 @@ def login(request: Request,user: UserLogin,response: Response,db: Session = Depe
     access_token = create_access_token(
         {"sub": str(db_user.id)}
     )
-    response.set_cookie(key="access_token", value=access_token, httponly=True)
+    response.set_cookie(
+        key="access_token",
+        value=access_token,
+        httponly=True,
+        secure=True,
+        samesite="none"
+    )
 
     return {
         "access_token": access_token,
