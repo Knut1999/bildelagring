@@ -45,13 +45,15 @@ function DashboardPage({ onLogout }) {
 
   const handleUpload = async (event) => {
     const files = Array.from(event.target.files || [])
+    const failedFiles = []
 
-    try {
-      for (const file of files) {
-        if (!file.type.startsWith("image/")) {
-          continue
-        }
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) {
+        failedFiles.push(file.name)
+        continue
+      }
 
+      try {
         const formData = new FormData()
         formData.append("file", file)
 
@@ -62,15 +64,23 @@ function DashboardPage({ onLogout }) {
         })
 
         if (!response.ok) {
-          throw new Error(`Kunne ikke laste opp ${file.name}.`)
+          failedFiles.push(file.name)
         }
+      } catch {
+        failedFiles.push(file.name)
       }
+    }
 
+    try {
       const savedImages = await loadImages()
       setImages(savedImages)
-      setError("")
-    } catch (uploadError) {
-      setError(uploadError.message || "Kunne ikke laste opp bildene.")
+      setError(
+        failedFiles.length
+          ? `Kunne ikke laste opp: ${failedFiles.join(", ")}`
+          : ""
+      )
+    } catch {
+      setError("Opplastingen er ferdig, men kunne ikke oppdatere bildelisten.")
     } finally {
       event.target.value = ""
     }

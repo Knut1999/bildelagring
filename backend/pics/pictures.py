@@ -14,7 +14,7 @@ router = APIRouter(prefix="/pics", tags=["pics"])
 
 UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
-MAX_UPLOAD_SIZE = 10 * 1024 * 1024
+MAX_UPLOAD_SIZE = 20 * 1024 * 1024
 ALLOWED_EXTENSIONS = {".gif", ".jpeg", ".jpg", ".png", ".webp"}
 
 @router.get("/")
@@ -98,7 +98,7 @@ async def upload_image(
 
     contents = await file.read(MAX_UPLOAD_SIZE + 1)
     if len(contents) > MAX_UPLOAD_SIZE:
-        raise HTTPException(status_code=413, detail="Image exceeds the 10 MB limit")
+        raise HTTPException(status_code=413, detail="Image exceeds the 20 MB limit")
 
     filename = f"{uuid4().hex}{extension}"
     file_path = UPLOAD_DIR / filename
